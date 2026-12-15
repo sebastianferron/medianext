@@ -1,0 +1,1 @@
+{"name":"medianext","main":"worker.mjs","compatibility_date":"2026-12-01","assets":{"directory":"./public","binding":"ASSETS"},"d1_databases":[{"binding":"DB","database_name":"medianext","database_id":"58522097-6ac4-4307-a4ee-ada593bc9bdb"}]}
