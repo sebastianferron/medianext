@@ -69,6 +69,37 @@ header{
     font-size:14px;
 }
 
+.actions{
+    display:flex;
+    align-items:center;
+    gap:14px;
+}
+
+.btn.wa{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    padding:10px 18px;
+    min-height:42px;
+    font-size:13px;
+}
+
+.btn.wa svg{width:17px;height:17px}
+
+.lang{
+    display:inline-flex;
+    align-items:center;
+    gap:4px;
+    background:none;
+    border:0;
+    color:var(--white);
+    font:600 13px var(--body);
+    cursor:pointer;
+    padding:6px;
+}
+
+.lang svg{width:15px;height:15px}
+
 .logo{
     font-family:var(--display);
     font-size:25px;
@@ -102,16 +133,32 @@ header{
 .hero{
     position:relative;
     overflow:hidden;
-    background:radial-gradient(ellipse at 58% 25%,#19283b,#080a0d 74%);
     padding:32px 0 80px;
+    background:#080a0d;
+}
+
+.hero::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:url('/assets/hero-bg.webp') center/cover no-repeat;
+    opacity:.85;
+}
+
+.hero::after{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:linear-gradient(100deg,#080a0de6 0%,#080a0db3 38%,#080a0d66 58%,#080a0dcc 100%);
 }
 
 .hero-grid{
     display:grid;
-    grid-template-columns:1fr .85fr minmax(300px,.95fr);
+    grid-template-columns:minmax(0,1.05fr) minmax(280px,.9fr) minmax(320px,.95fr);
     align-items:center;
     position:relative;
-    gap:22px;
+    z-index:2;
+    gap:28px;
     min-height:650px;
 }
 
@@ -122,11 +169,40 @@ header{
     margin:0 0 30px;
 }
 
+.points{
+    list-style:none;
+    margin:26px 0 0;
+    padding:0;
+    display:grid;
+    gap:16px;
+}
+
+.points li{
+    display:flex;
+    align-items:flex-start;
+    gap:12px;
+    font-size:15px;
+    color:#d9dce2;
+    max-width:34ch;
+}
+
+.points svg{
+    width:22px;
+    height:22px;
+    flex:none;
+    margin-top:1px;
+    color:var(--lime);
+}
+
 .portrait{
-    height:100%;
-    min-height:470px;
-    background:url('/assets/hero.webp') center/cover no-repeat;
-    mask-image:linear-gradient(to right,transparent,#000 12%,#000 86%,transparent);
+    width:100%;
+    max-width:430px;
+    aspect-ratio:581/800;
+    justify-self:center;
+    align-self:end;
+    margin-bottom:60px;
+    background:url('/assets/hero-cutout.webp') center/contain no-repeat;
+    filter:drop-shadow(-24px 18px 44px rgba(0,0,0,.55));
     position:relative;
 }
 
@@ -142,7 +218,9 @@ header{
     background:#101318f5;
 }
 
-.lead h2{font-size:26px}
+.lead h2{font-size:24px;display:flex;align-items:center;gap:10px;margin:0 0 6px}
+
+.lead h2 svg{width:26px;height:26px;color:var(--lime);flex:none}
 .lead p{font-size:14px;margin:0 0 16px}
 .lead label,.admin label{font-size:13px;display:block;margin-bottom:9px}
 
@@ -166,6 +244,58 @@ input,select,textarea{
 
 input[type=checkbox]{width:auto;min-height:auto;margin:0}
 
+.ifield{
+    position:relative;
+    display:block;
+    margin-top:4px;
+}
+
+.ifield svg{
+    position:absolute;
+    left:12px;
+    top:50%;
+    transform:translateY(-50%);
+    width:17px;
+    height:17px;
+    color:var(--muted);
+    pointer-events:none;
+}
+
+.ifield input,
+.ifield select{
+    margin-top:0;
+    padding-left:38px;
+}
+
+.ifield select{appearance:none;-webkit-appearance:none}
+
+.cta{
+    gap:8px;
+    margin-top:6px;
+}
+
+.cta svg{width:16px;height:16px}
+
+.note{
+    font-size:12px!important;
+    color:var(--muted);
+    margin-top:12px;
+}
+
+.note span{
+    display:flex;
+    align-items:flex-start;
+    gap:6px;
+}
+
+.note svg{
+    width:14px;
+    height:14px;
+    flex:none;
+    margin-top:2px;
+    color:var(--muted);
+}
+
 .check{
     display:flex!important;
     align-items:flex-start;
@@ -188,7 +318,7 @@ input[type=checkbox]{width:auto;min-height:auto;margin:0}
     overflow:hidden;
     padding:9px 0;
     font:700 23px var(--display);
-    z-index:1;
+    z-index:4;
 }
 
 .ribbon div{
@@ -376,7 +506,7 @@ footer{
     .logo{font-size:22px}
     .hero-grid{grid-template-columns:1fr;gap:15px}
     .hero{padding-top:22px}
-    .portrait{height:280px;min-height:280px;background-size:contain;grid-row:2}
+    .portrait{max-width:300px;min-height:400px;grid-row:2}
     .lead{grid-column:auto}
     .intro h1{font-size:40px}
     .big{font-size:38px}
