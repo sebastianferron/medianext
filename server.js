@@ -71,7 +71,7 @@ const server = http.createServer((req, res) => {
                 status: 'soon',
                 duration: '40 horas',
                 price: 299,
-                start_at: null,
+                start_at: new Date(Date.now() + 30 * 24 * 60 * 60 * 1000).toISOString(),
                 featured: 1,
                 program_by_day: `Día 1 ### Bienvenida, presentación del curso y visita a redes sociales
 Día 2-3 ### Configuración de OBS Studio y equipamiento básico

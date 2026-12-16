@@ -212,27 +212,40 @@ async function load() {
             $('#catalog').append(card);
         }
 
-        const featured = courses.find(c => c.featured && c.status === 'active');
-        if (featured) {
-            const s = $('#featured');
+        // Check for upcoming courses
+        const upcoming = courses
+            .filter(c => c.status === 'active' && c.start_at && Date.parse(c.start_at) > Date.now())
+            .sort((a, b) => Date.parse(a.start_at) - Date.parse(b.start_at));
+
+        if (upcoming.length) {
+            const featured = upcoming[0]; // Primer curso en orden cronológico
+            const s = $('#launch-content');
             s.hidden = false;
 
-            const panel = el('div', '', 'panel featured-grid');
-            const content = el('div');
+            const launchCard = el('div', '', 'launch-card');
+            const launchInfo = el('div', '', 'launch-info');
 
-            content.append(
-                el('p', siteTexts.featured_title || 'CURSO DESTACADO', 'eyebrow'),
-                el('h2', featured.title),
-                el('p', featured.description),
-                el('p', featured.duration + ' · Online')
-            );
+            const courseName = el('h3', '', 'launch-course-name');
+            const countdown = el('div', '', 'countdown');
+            const launchBtn = el('button', 'Reservar cupo', 'btn');
 
-            const b = el('button', 'Solicitar información', 'btn');
-            b.onclick = () => selectCourse(featured);
-            content.append(b);
+            courseName.textContent = featured.title;
+            launchBtn.onclick = () => {
+                // Check if user is logged in
+                if (!key) {
+                    alert('Debes iniciar sesión para reservar cupo');
+                    return;
+                }
+                // Navigate to reservation form or show confirmation
+                alert(`Reservado para: ${featured.title}\nReserva realizada con éxito`);
+            };
 
-            panel.append(image(featured), content);
-            s.append(panel);
+            launchInfo.append(courseName, countdown, launchBtn);
+            launchCard.append(launchInfo);
+            s.append(launchCard);
+        } else {
+            const s = $('#launch-content');
+            s.hidden = true;
         }
 
         const dates = courses

@@ -1263,3 +1263,32 @@ footer{
         font-size: 13px;
     }
 }
+
+.launch-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    align-items: flex-start;
+}
+
+.launch-card.launch-info {
+    width: 100%;
+}
+
+.launch-course-name {
+    font-size: 20px;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.countdown {
+    font-family: var(--display);
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--lime);
+    margin-bottom: 12px;
+}
