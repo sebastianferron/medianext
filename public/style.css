@@ -346,7 +346,7 @@ header{
     position:absolute;
     left:50%;
     transform:translateX(-50%);
-    bottom:-24px;
+    bottom:-40px;
     top:auto;
     height:100%;
     width:clamp(340px, 36vw, 680px);
@@ -446,7 +446,7 @@ input[type=checkbox]{width:auto;min-height:auto;margin:0}
   z-index: 30;
   pointer-events: none;
   user-select: none;
-  overflow: hidden;
+  overflow: visible;
 }
 
 /* FORMULARIO: en flujo (columna 3 del grid), por encima del ribbon */
@@ -515,18 +515,18 @@ input[type=checkbox]{width:auto;min-height:auto;margin:0}
 
 /* Protagonista — responsive */
 @media (min-width: 1600px) {
-  .mn-hero-v5 .mn-hero-portrait {
+  .mn-hero-v5 .mn-hero-v5__protagonist {
     width: 680px;
     height: 98%;
-    bottom: -16px;
+    bottom: -40px;
   }
 }
 
 @media (min-width: 1025px) and (max-width: 1366px) {
-  .mn-hero-v5 .mn-hero-portrait {
+  .mn-hero-v5 .mn-hero-v5__protagonist {
     width: 36vw;
     height: 100%;
-    bottom: -8px;
+    bottom: -40px;
   }
   .mn-hero-v5 .mn-hero-portrait-image {
     transform: scale(1.03);
@@ -534,11 +534,11 @@ input[type=checkbox]{width:auto;min-height:auto;margin:0}
 }
 
 @media (min-width: 701px) and (max-width: 1024px) {
-  .mn-hero-v5 .mn-hero-portrait {
+  .mn-hero-v5 .mn-hero-v5__protagonist {
     width: 38vw;
     height: 85%;
     left: 48%;
-    bottom: 0;
+    bottom: -40px;
   }
   .mn-hero-v5 .mn-hero-portrait-image {
     transform: none;
@@ -554,7 +554,7 @@ input[type=checkbox]{width:auto;min-height:auto;margin:0}
   /* Cintillo: por encima del formulario, cruzando la parte baja de la chica */
   .mn-hero-v5 .mn-ribbon {
     height: 120px;
-    bottom: 750px;
+    bottom: 0;
   }
   .mn-hero-v5__grid {
     display: flex;
@@ -595,10 +595,10 @@ input[type=checkbox]{width:auto;min-height:auto;margin:0}
     align-items: flex-end;
     justify-content: center;
 
-    margin: 0 auto -50px; /* subida un poco: menos solapamiento sobre el form */
+    margin: 0 auto -40px;
     padding: 0;
 
-    z-index: 3; /* detras del formulario (z-index 5) */
+    z-index: 3;
     pointer-events: none;
     overflow: visible;
   }
@@ -982,6 +982,90 @@ input[type=checkbox]{width:auto;min-height:auto;margin:0}
 .course-content .btn{margin-top:12px}
 
 .tag{font-size:12px;font-weight:700}
+
+/* Commercial stage label */
+.stage-label{
+    display:inline-block;
+    padding:4px 10px;
+    border-radius:20px;
+    font-size:11px;
+    font-weight:800;
+    letter-spacing:.5px;
+    text-transform:uppercase;
+    margin-left:8px;
+}
+
+.course-tag-container{
+    display:flex;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:8px;
+    margin-bottom:8px;
+}
+
+.promo-message{
+    margin:8px 0 4px !important;
+    font-size:12px !important;
+    font-weight:600 !important;
+}
+
+.course-price{
+    width:100%;
+}
+
+.ref-price{
+    text-decoration:line-through;
+    color:var(--muted);
+    font-size:14px;
+    font-weight:400;
+}
+
+.sale-price{
+    color:var(--lime);
+    font-size:20px;
+    font-weight:800;
+}
+
+.course-price-main{
+    font-size:20px;
+    font-weight:700;
+    color:var(--white);
+}
+
+.savings{
+    font-size:12px;
+    color:var(--lime);
+    font-weight:600;
+    white-space:nowrap;
+}
+
+.commercial-countdown{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    margin-top:12px;
+    font-size:12px;
+    font-weight:700;
+    font-variant-numeric:tabular-nums;
+    font-family:var(--display);
+    color:var(--lime);
+}
+
+.commercial-countdown .countdown-label{
+    color:var(--muted);
+    font-weight:500;
+}
+
+.detail-countdown-timer{
+    font-family:var(--display);
+    font-variant-numeric:tabular-nums;
+}
+
+#detail-commercial{
+    margin-top:24px;
+    padding-top:24px;
+    border-top:1px solid var(--border);
+}
 
 .specialties{
     display:flex;
@@ -1810,4 +1894,181 @@ footer{
 @media (prefers-reduced-motion: reduce) {
   .mn-course-button { transition: none; }
   .mn-course-button:hover { transform: none; }
+}
+
+/* =========================================
+   MEDIANEXT — MINI CONTADOR DEL HERO
+   ========================================= */
+
+.mn-hero-next-course {
+  position: relative;
+  width: 100%;
+  max-width: 400px;
+  height: auto;
+  padding: 12px;
+  margin: 14px 0 12px 0;
+
+  background: rgba(20, 28, 35, .92);
+  border: 1px solid rgba(198, 255, 0, .30);
+  border-radius: 12px;
+
+  box-sizing: border-box;
+  font-family: var(--display);
+}
+
+.mn-mini-header {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+
+  color: #C6FF00;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.8px;
+  margin-bottom: 6px;
+}
+
+.mn-mini-dot {
+  width: 6px;
+  height: 6px;
+  flex-shrink: 0;
+
+  border-radius: 50%;
+  background: #C6FF00;
+  box-shadow: 0 0 8px #C6FF0050;
+}
+
+.mn-mini-title {
+  margin: 0 0 10px;
+
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.35;
+  color: #FFFFFF;
+  overflow-wrap: anywhere;
+}
+
+.mn-mini-bottom {
+  display: flex;
+  flex-direction: row;
+  align-items: stretch;
+  gap: 8px;
+}
+
+.mn-mini-countdown {
+  flex: 1;
+  min-width: 0;
+
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 5px;
+}
+
+.mn-mini-time {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  min-width: 0;
+  min-height: 46px;
+  padding: 4px 2px;
+
+  background: #242C35;
+  border: 1px solid #39434E;
+  border-radius: 6px;
+  box-sizing: border-box;
+}
+
+.mn-mini-time strong {
+  color: #FFFFFF;
+  font-size: 20px;
+  font-weight: 800;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+
+.mn-mini-time:first-child strong {
+  color: #C6FF00;
+}
+
+.mn-mini-time small {
+  margin-top: 3px;
+
+  color: #AAB4C0;
+  font-size: 9px;
+  font-weight: 600;
+}
+
+.mn-mini-button {
+  width: auto;
+  min-height: 46px;
+  flex-shrink: 0;
+  padding: 0 10px;
+  font-size: 12px;
+  border: 0;
+  border-radius: 8px;
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #C6FF00;
+  color: #080A0D;
+  font: 700 12px var(--display);
+  cursor: pointer;
+}
+
+.mn-mini-button:hover {
+  background: #D5FF4A;
+}
+
+.mn-mini-button:focus-visible {
+  outline: 2px solid white;
+  outline-offset: 3px;
+}
+
+@media (max-width: 767px) {
+  .mn-hero-next-course {
+    max-width: 100%;
+    margin: 14px 0 12px 0;
+  }
+
+  .mn-mini-time strong {
+    font-size: 21px;
+  }
+}
+
+@media (max-width: 360px) {
+  .mn-hero-next-course {
+    padding: 10px;
+  }
+
+  .mn-mini-bottom {
+    gap: 5px;
+  }
+
+  .mn-mini-countdown {
+    gap: 3px;
+  }
+
+  .mn-mini-time strong {
+    font-size: 17px;
+  }
+
+  .mn-mini-button {
+    padding-inline: 7px;
+    font-size: 11px;
+  }
+}
+
+@media (max-width: 350px) {
+  .mn-mini-bottom {
+    flex-direction: column;
+  }
+
+  .mn-mini-button {
+    width: 100%;
+    margin-top: 8px;
+  }
+}
 }
