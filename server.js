@@ -13,6 +13,9 @@ const CONTENT_TYPES = {
     '.json': 'application/json'
 };
 
+const ADMIN_TOKEN = process.env.ADMIN_TOKEN || 'sebastianferron:QPZwifh59GPY%rmQ@WWXa5';
+const RATE_SALT = process.env.RATE_SALT || 'dev-rate-salt';
+
 const settings = {
     whatsapp: '+5491112345678',
     text_site_title: 'MEDIANEXT',
@@ -67,19 +70,39 @@ const server = http.createServer((req, res) => {
         res.end(JSON.stringify({ok: true}));
         return;
     } else if (filePath === '/api/admin/data' && req.method === 'GET') {
+        if (req.headers.authorization !== 'Bearer ' + ADMIN_TOKEN) {
+            res.writeHead(401, {'Content-Type': 'application/json', 'Access-Control-Allow-Origin': '*'});
+            res.end(JSON.stringify({error: 'Acceso denegado'}));
+            return;
+        }
         res.writeHead(200, {'Content-Type': 'application/json', 'Access-Control-Allow-Origin': '*'});
         res.end(JSON.stringify({courses: [], leads: []}));
         return;
     } else if (filePath === '/api/admin/course' && req.method === 'POST') {
+        if (req.headers.authorization !== 'Bearer ' + ADMIN_TOKEN) {
+            res.writeHead(401, {'Content-Type': 'application/json', 'Access-Control-Allow-Origin': '*'});
+            res.end(JSON.stringify({error: 'Acceso denegado'}));
+            return;
+        }
         res.writeHead(200, {'Content-Type': 'application/json', 'Access-Control-Allow-Origin': '*'});
         res.end(JSON.stringify({ok: true}));
         return;
     } else if (filePath === '/api/admin/settings' && req.method === 'GET') {
+        if (req.headers.authorization !== 'Bearer ' + ADMIN_TOKEN) {
+            res.writeHead(401, {'Content-Type': 'application/json', 'Access-Control-Allow-Origin': '*'});
+            res.end(JSON.stringify({error: 'Acceso denegado'}));
+            return;
+        }
         const settingsArray = Object.entries(settings).map(([key, value]) => ({key, value}));
         res.writeHead(200, {'Content-Type': 'application/json', 'Access-Control-Allow-Origin': '*'});
         res.end(JSON.stringify(settingsArray));
         return;
     } else if (filePath === '/api/admin/settings' && req.method === 'POST') {
+        if (req.headers.authorization !== 'Bearer ' + ADMIN_TOKEN) {
+            res.writeHead(401, {'Content-Type': 'application/json', 'Access-Control-Allow-Origin': '*'});
+            res.end(JSON.stringify({error: 'Acceso denegado'}));
+            return;
+        }
         res.writeHead(200, {'Content-Type': 'application/json', 'Access-Control-Allow-Origin': '*'});
         res.end(JSON.stringify({ok: true}));
         return;
