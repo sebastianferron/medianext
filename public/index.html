@@ -147,13 +147,27 @@
                         <button class="btn full cta">QUIERO MÁS INFORMACIÓN
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg>
                         </button>
-                        <label class="check note">
+                        <label class="check consent">
                             <input type="checkbox" name="consent" required>
                             <span>
                                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-                                Tus datos se usarán para atender esta solicitud y aceptas el <a href="#privacidad">aviso de privacidad</a>.
+                                Tus datos se usarán para atender esta solicitud y aceptas los <a data-action="open-terms" href="#" class="privacy-link">términos y condiciones</a> y la <a data-action="open-privacy" href="#" class="privacy-link">política de privacidad</a>.
                             </span>
                         </label>
+
+                        <!-- Modal: Términos y condiciones -->
+                        <dialog id="terms-modal" class="privacy-modal">
+                            <button class="privacy-close" aria-label="Cerrar">✕</button>
+                            <h3 id="terms-title">Términos y condiciones</h3>
+                            <div class="privacy-content" id="terms-content"></div>
+                        </dialog>
+
+                        <!-- Modal: Política de privacidad -->
+                        <dialog id="privacy-modal" class="privacy-modal">
+                            <button class="privacy-close" aria-label="Cerrar">✕</button>
+                            <h3 id="privacy-title">Política de privacidad</h3>
+                            <div class="privacy-content" id="privacy-content"></div>
+                        </dialog>
                         <label class="trap" aria-hidden="true">No completar<input name="website" tabindex="-1" autocomplete="off"></label>
                         <p id="form-result" role="status" class="result"></p>
                     </form>
@@ -339,20 +353,44 @@
             </div>
         </section>
 
-        <section class="launch" id="launch">
-            <div class="wrap launch-grid">
-                <h2 data-text="launch_title">PRÓXIMO INICIO<br>DE <mark>CURSOS</mark></h2>
-                <div id="launch-content">
-                    <div id="course-launch" class="launch-card">
-                        <div class="launch-info">
-                            <h3 id="launch-course-name"></h3>
-                            <div id="countdown">Fechas por anunciar</div>
-                        </div>
-                        <button id="launch-btn" class="btn">Reservar cupo</button>
-                    </div>
+        <section class="mn-next-course" id="proximo-curso">
+    <div class="mn-course-container">
+        <div class="mn-course-intro">
+            <span class="mn-course-eyebrow">
+                <span class="mn-status-dot"></span>
+                FORMACIÓN ESPECIALIZADA
+            </span>
+            <h2>PRÓXIMO INICIO<br>DE <mark>CURSOS</mark></h2>
+            <p>El futuro de la comunicación se crea.</p>
+        </div>
+        <article class="mn-course-card" id="next-course-card">
+            <div class="mn-course-label">
+                <span class="mn-status-dot"></span>
+                PRÓXIMO CURSO
+            </div>
+            <h3 class="mn-course-title">Cargando…</h3>
+            <div class="mn-countdown" role="timer">
+                <div class="mn-time-box mn-time-highlight">
+                    <strong data-time="days">00</strong><span>DÍAS</span>
+                </div>
+                <div class="mn-time-box">
+                    <strong data-time="hours">00</strong><span>HORAS</span>
+                </div>
+                <div class="mn-time-box">
+                    <strong data-time="minutes">00</strong><span>MINUTOS</span>
+                </div>
+                <div class="mn-time-box">
+                    <strong data-time="seconds">00</strong><span>SEGUNDOS</span>
                 </div>
             </div>
-        </section>
+            <button type="button" class="mn-course-button" data-action="reserve-course">
+                <span>Reservar cupo</span>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
+            </button>
+            <div class="mn-course-footer">Comienza pronto · Formación online</div>
+        </article>
+    </div>
+</section>
 
         <section class="wrap section" id="featured" hidden></section>
 

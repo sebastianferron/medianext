@@ -175,6 +175,22 @@ async function load() {
         if (!r.ok) throw Error();
         const courses = await r.json();
 
+        // Connect next course widget
+        const upcoming = courses
+            .filter(c => c.status === 'active' && c.start_at && Date.parse(c.start_at) > Date.now())
+            .sort((a, b) => Date.parse(a.start_at) - Date.parse(b.start_at));
+
+        if (upcoming.length) {
+            const nextCourse = upcoming[0];
+            const card = $('#next-course-card');
+            if (card) {
+                card.dataset.startDate = nextCourse.start_at;
+                card.dataset.courseId = nextCourse.id;
+                const titleEl = card.querySelector('.mn-course-title');
+                if (titleEl) titleEl.textContent = nextCourse.title;
+            }
+        }
+
         $('#catalog').replaceChildren();
 
         if (!courses.length) {
@@ -211,61 +227,15 @@ async function load() {
             card.append(image(c), body);
             $('#catalog').append(card);
         }
-
-        // Check for upcoming courses
-        const upcoming = courses
-            .filter(c => c.status === 'active' && c.start_at && Date.parse(c.start_at) > Date.now())
-            .sort((a, b) => Date.parse(a.start_at) - Date.parse(b.start_at));
-
-        if (upcoming.length) {
-            const featured = upcoming[0]; // Primer curso en orden cronológico
-            const s = $('#launch-content');
-            s.hidden = false;
-
-            const launchCard = el('div', '', 'launch-card');
-            const launchInfo = el('div', '', 'launch-info');
-
-            const courseName = el('h3', '', 'launch-course-name');
-            const countdown = el('div', '', 'countdown');
-            const launchBtn = el('button', 'Reservar cupo', 'btn');
-
-            courseName.textContent = featured.title;
-            launchBtn.onclick = () => {
-                // Check if user is logged in
-                if (!key) {
-                    alert('Debes iniciar sesión para reservar cupo');
-                    return;
-                }
-                // Navigate to reservation form or show confirmation
-                alert(`Reservado para: ${featured.title}\nReserva realizada con éxito`);
-            };
-
-            launchInfo.append(courseName, countdown, launchBtn);
-            launchCard.append(launchInfo);
-            s.append(launchCard);
-        } else {
-            const s = $('#launch-content');
-            s.hidden = true;
-        }
-
-        const dates = courses
-            .filter(c => c.status === 'active' && Date.parse(c.start_at) > Date.now())
-            .sort((a, b) => Date.parse(a.start_at) - Date.parse(b.start_at));
-
-        if (dates.length) {
-            const tick = () => {
-                const n = Math.max(0, Math.floor((Date.parse(dates[0].start_at) - Date.now()) / 1000));
-                $('#countdown').textContent = `${Math.floor(n / 86400)} días · ${Math.floor(n % 86400 / 3600)} h · ${Math.floor(n % 3600 / 60)} min · ${n % 60} s`;
-            };
-            tick();
-            setInterval(tick, 1000);
-        }
     } catch (e) {
         $('#catalog').textContent = 'El catálogo no está disponible temporalmente.';
     }
 }
 
-loadSiteTexts().then(() => load());
+loadSiteTexts().then(() => load()).then(() => {
+    initNextCourseWidget();
+    initPrivacyModals();
+});
 
 function initMedianextRibbon(root) {
   if (!root) return () => {};
@@ -431,6 +401,42 @@ async function initWhatsAppFloat() {
 
 initWhatsAppFloat();
 
+async function initPrivacyModals() {
+    const termsModal = $('#terms-modal');
+    const privacyModal = $('#privacy-modal');
+    const termsContent = $('#terms-content');
+    const privacyContent = $('#privacy-content');
+    const termsClose = termsModal?.querySelector('.privacy-close');
+    const privacyClose = privacyModal?.querySelector('.privacy-close');
+
+    if (!termsModal || !privacyModal || !termsContent || !privacyContent) return;
+
+    const openModal = (modal, content, titleKey) => {
+        const titleEl = modal.querySelector('h3');
+        if (titleEl && siteTexts[titleKey]) titleEl.textContent = siteTexts[titleKey];
+        content.innerHTML = siteTexts[titleKey.replace('_title', '')] || '';
+        modal.showModal();
+    };
+
+    const closeModal = (modal) => modal.close();
+
+    termsClose?.addEventListener('click', () => closeModal(termsModal));
+    privacyClose?.addEventListener('click', () => closeModal(privacyModal));
+
+    document.addEventListener('click', e => {
+        const target = e.target.closest('[data-action="open-terms"]');
+        if (target) {
+            e.preventDefault();
+            openModal(termsModal, termsContent, 'terms_title');
+        }
+        const pTarget = e.target.closest('[data-action="open-privacy"]');
+        if (pTarget) {
+            e.preventDefault();
+            openModal(privacyModal, privacyContent, 'privacy_title');
+        }
+    });
+}
+
 $('#formulario').addEventListener('submit', async e => {
     e.preventDefault();
     const f = e.currentTarget;
@@ -458,3 +464,66 @@ $('#formulario').addEventListener('submit', async e => {
         b.disabled = false;
     }
 });
+
+function initNextCourseWidget() {
+    const card = $('#next-course-card');
+    if (!card) return () => {};
+
+    const startDate = new Date(card.dataset.startDate || '').getTime();
+    const fields = {
+        days: card.querySelector('[data-time="days"]'),
+        hours: card.querySelector('[data-time="hours"]'),
+        minutes: card.querySelector('[data-time="minutes"]'),
+        seconds: card.querySelector('[data-time="seconds"]')
+    };
+    const footer = card.querySelector('.mn-course-footer');
+    let timer = null;
+
+    function updateCountdown() {
+        if (!Number.isFinite(startDate)) {
+            footer.textContent = 'Fecha de inicio por confirmar';
+            return;
+        }
+
+        const distance = Math.max(0, startDate - Date.now());
+        const totalSeconds = Math.floor(distance / 1000);
+        const values = {
+            days: Math.floor(totalSeconds / 86400),
+            hours: Math.floor(totalSeconds / 3600) % 24,
+            minutes: Math.floor(totalSeconds / 60) % 60,
+            seconds: totalSeconds % 60
+        };
+
+        Object.entries(values).forEach(([key, value]) => {
+            if (fields[key]) fields[key].textContent = String(value).padStart(2, '0');
+        });
+
+        if (distance <= 0) {
+            footer.textContent = 'El curso ya comenzó';
+            if (timer !== null) {
+                clearInterval(timer);
+                timer = null;
+            }
+        }
+    }
+
+    updateCountdown();
+    if (Number.isFinite(startDate) && startDate > Date.now()) {
+        timer = setInterval(updateCountdown, 1000);
+    }
+
+    const btn = card.querySelector('[data-action="reserve-course"]');
+    if (btn) {
+        btn.onclick = () => {
+            const courseId = card.dataset.courseId;
+            if (!courseId) return;
+            $('#course-select').value = courseId;
+            $('#formulario').scrollIntoView({ behavior: 'smooth' });
+            $('#formulario input').focus({ preventScroll: true });
+        };
+    }
+
+    return () => {
+        if (timer !== null) clearInterval(timer);
+    };
+}

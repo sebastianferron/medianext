@@ -236,7 +236,7 @@ async function loadSiteTexts() {
 }
 
 $('#texts-toggle').onclick = async () => {
-    const sec = $('#texts-section');
+    const sec = $('#texts-edit-section');
     if (sec.hidden) {
         sec.hidden = false;
         await loadSiteTexts();

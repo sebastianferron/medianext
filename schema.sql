@@ -59,3 +59,7 @@ Día 7-8 ### Derechos de autor y licensing creativo
 Día 9 ### Ética en monetización y transparencia','Camila Rojas, gerente de marca; Diego Vargas, abogado de derechos digitales'),
 ('tech','Crea un portal de noticias','Tecnología aplicada a medios.','TECH','hidden','8 horas',249,NULL,0,NULL,NULL);
 INSERT OR IGNORE INTO settings(key, value) VALUES('whatsapp', '+5491112345678');
+INSERT OR IGNORE INTO settings(key, value) VALUES('text_terms_title', 'Términos y condiciones');
+INSERT OR IGNORE INTO settings(key, value) VALUES('text_terms', '<p><strong>1. Aceptación de términos</strong></p><p>Al utilizar este sitio y el formulario de inscripción, aceptas los siguientes términos y condiciones.</p><p><strong>2. Uso de datos</strong></p><p>Tus datos personales se utilizan únicamente para enviarte información sobre nuestros cursos y para contactarte.</p><p><strong>3. Pagos e inscripciones</strong></p><p>Los precios están expresados en bolivianos (Bs) y pueden cambiar sin previo aviso.</p>');
+INSERT OR IGNORE INTO settings(key, value) VALUES('text_privacy_title', 'Política de privacidad');
+INSERT OR IGNORE INTO settings(key, value) VALUES('text_privacy', '<p><strong>Responsable:</strong> MEDIANEXT Digital</p><p>Los datos enviados se utilizan para atender solicitudes sobre los cursos. Conservamos la información únicamente durante el tiempo necesario para gestionar tu solicitud y contactarte.</p><p>Puedes ejercer tus derechos de acceso, rectificación y cancelación enviando un mensaje a través del formulario de contacto.</p>');

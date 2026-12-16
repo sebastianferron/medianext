@@ -44,7 +44,10 @@ const settings = {
     text_faq3_answer: 'Depende del nivel y los requisitos del curso.',
     text_faq4_question: '¿Recibiré un certificado?',
     text_faq4_answer: 'Cada curso informará sus condiciones de certificación propia, cuando corresponda.',
-    text_privacy_title: 'Aviso de privacidad inicial',
+    text_privacy_title: 'Política de privacidad',
+    text_privacy: '<p><strong>Responsable:</strong> MEDIANEXT Digital</p><p>Los datos enviados se utilizan para atender solicitudes sobre los cursos. Conservamos la información únicamente durante el tiempo necesario para gestionar tu solicitud y contactarte.</p><p>Puedes ejercer tus derechos de acceso, rectificación y cancelación enviando un mensaje a través del formulario de contacto.</p>',
+    text_terms_title: 'Términos y condiciones',
+    text_terms: '<p><strong>1. Aceptación de términos</strong></p><p>Al utilizar este sitio y el formulario de inscripción, aceptas los siguientes términos y condiciones.</p><p><strong>2. Uso de datos</strong></p><p>Tus datos personales se utilizan únicamente para enviarte información sobre nuestros cursos y para contactarte.</p><p><strong>3. Pagos e inscripciones</strong></p><p>Los precios están expresados en bolivianos (Bs) y pueden cambiar sin previo aviso.</p>',
     text_footer_privacy: 'Los datos enviados se utilizan para responder solicitudes sobre los cursos. Antes de publicar, MEDIANEXT deberá completar este aviso con la identificación del responsable, el plazo de conservación y el canal de ejercicio de derechos.',
     text_footer_text: 'Curso Digital de Comunicación y Nuevos Medios'
 };

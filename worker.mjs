@@ -107,7 +107,7 @@ export default {
       }
 
       if(p==='/api/settings'&&m==='GET'){
-        const {results}=await env.DB.prepare('SELECT key,value FROM settings WHERE key IN ("whatsapp")').all();
+        const {results}=await env.DB.prepare('SELECT key,value FROM settings WHERE key IN ("whatsapp","text_terms_title","text_terms","text_privacy_title","text_privacy")').all();
         const s={};
         for(const r of results)s[r.key]=r.value;
         return json(s);
