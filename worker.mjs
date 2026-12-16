@@ -44,7 +44,8 @@ export default {
         const phone=clean(b.phone,25);
         const email=clean(b.email,150);
         const course=clean(b.course,80);
-        const age=Number(b.age);
+        const birth=clean(b.birth_date,20);
+        const age=Number.isFinite(Date.parse(birth))?Math.floor((Date.now()-Date.parse(birth))/31557600000):Number(b.age);
         if(!name||!country||!city||!Number.isInteger(age)||age<18||age>100||!/^\+?[\d\s()-]{7,25}$/.test(phone)||!b.consent||!course||(email&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)))return json({error:'Revisa los datos obligatorios.'},400);
         if(course!=='general'&&!await env.DB.prepare("SELECT id FROM courses WHERE id=? AND status IN ('active','soon')").bind(course).first())return json({error:'Taller no disponible.'},400);
         const ip=req.headers.get('CF-Connecting-IP')||'local';
