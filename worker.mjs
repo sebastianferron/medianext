@@ -111,6 +111,7 @@ export default {
         return json(s);
       }
 
+      
       return json({error:'Ruta no encontrada'},404);
     }catch(e){
       console.error(e.message);

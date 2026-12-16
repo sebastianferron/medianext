@@ -202,3 +202,52 @@ $('#settings-form').onsubmit = async e => {
         message(e.message);
     }
 };
+
+let siteTexts = {};
+
+async function loadSiteTexts() {
+    try {
+        const settings = await api('settings');
+        siteTexts = {};
+        for (const s of settings) {
+            const key = s.key.replace('text_', '');
+            siteTexts[key] = s.value;
+        }
+        for (const [k, v] of Object.entries(siteTexts)) {
+            const el = document.querySelector('[data-text="' + k + '"]');
+            if (el) el.textContent = v;
+        }
+    } catch (e) {
+        message('No se cargaron los textos');
+    }
+}
+
+$('#texts-toggle').onclick = async () => {
+    const sec = $('#texts-section');
+    if (sec.hidden) {
+        sec.hidden = false;
+        await loadSiteTexts();
+    } else {
+        sec.hidden = true;
+    }
+};
+
+$('#texts-form').onsubmit = async e => {
+    e.preventDefault();
+    const b = Object.fromEntries(new FormData(e.currentTarget));
+    try {
+        for (const [k, v] of Object.entries(b)) {
+            await fetch('/api/admin/settings', {
+                method: 'POST',
+                headers: {
+                    'Authorization': 'Bearer ' + key,
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({ key: 'text_' + k, value: v })
+            });
+        }
+        message('Textos guardados');
+    } catch (e) {
+        message(e.message);
+    }
+};

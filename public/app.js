@@ -32,6 +32,85 @@ function selectCourse(c) {
     $('#formulario input').focus({ preventScroll: true });
 }
 
+let siteTexts = {};
+
+function applySiteTexts() {
+    const t = siteTexts;
+    if (!t || Object.keys(t).length === 0) return;
+
+    if (t.site_title) document.title = t.site_title;
+    if (t.site_description) {
+        const meta = document.querySelector('meta[name="description"]');
+        if (meta) meta.content = t.site_description;
+    }
+
+    for (const [key, value] of Object.entries(t)) {
+        if (!value) continue;
+
+        if (key === 'benefit1' || key === 'benefit2' || key === 'benefit3' || key === 'benefit4') {
+            continue;
+        }
+
+        const elements = document.querySelectorAll('[data-text="' + key + '"]');
+        elements.forEach(el => {
+            if (el.tagName === 'META' || el.tagName === 'TITLE') {
+                if (key === 'site_title') document.title = value;
+                if (key === 'site_description') el.content = value;
+            } else if (el.tagName === 'TEXT') {
+                el.textContent = value;
+            } else {
+                el.innerHTML = value;
+            }
+        });
+    }
+
+    const benefitTexts = document.querySelectorAll('.mn-benefits-text');
+    const benefitMap = [
+        { text: t.benefit1, key: 'benefit1' },
+        { text: t.benefit2, key: 'benefit2' },
+        { text: t.benefit3, key: 'benefit3' },
+        { text: t.benefit4, key: 'benefit4' }
+    ];
+    benefitTexts.forEach((el, i) => {
+        if (benefitMap[i] && benefitMap[i].text) {
+            el.innerHTML = benefitMap[i].text;
+        }
+    });
+
+    const faqTexts = [
+        { q: t.faq1_question, a: t.faq1_answer },
+        { q: t.faq2_question, a: t.faq2_answer },
+        { q: t.faq3_question, a: t.faq3_answer },
+        { q: t.faq4_question, a: t.faq4_answer }
+    ];
+    const faqDetails = document.querySelectorAll('#faq details');
+    faqDetails.forEach((detail, i) => {
+        if (faqTexts[i]) {
+            const summary = detail.querySelector('summary');
+            const p = detail.querySelector('p');
+            if (summary && faqTexts[i].q) summary.textContent = faqTexts[i].q;
+            if (p && faqTexts[i].a) p.textContent = faqTexts[i].a;
+        }
+    });
+}
+
+async function loadSiteTexts() {
+    try {
+        const r = await fetch('/api/settings');
+        if (r.ok) {
+            const s = await r.json();
+            siteTexts = {};
+            for (const key of Object.keys(s)) {
+                const shortKey = key.replace('text_', '');
+                siteTexts[shortKey] = s[key];
+            }
+            applySiteTexts();
+        }
+    } catch (e) {
+        console.error('No se cargaron los textos del sitio');
+    }
+}
+
 async function load() {
     try {
         const r = await fetch('/api/courses');
@@ -79,7 +158,7 @@ async function load() {
             const content = el('div');
 
             content.append(
-                el('p', 'CURSO DESTACADO', 'eyebrow'),
+                el('p', siteTexts.featured_title || 'CURSO DESTACADO', 'eyebrow'),
                 el('h2', featured.title),
                 el('p', featured.description),
                 el('p', featured.duration + ' · Online')
@@ -110,7 +189,7 @@ async function load() {
     }
 }
 
-load();
+loadSiteTexts().then(() => load());
 
 function initMedianextRibbon(root) {
   if (!root) return () => {};
