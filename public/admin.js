@@ -120,11 +120,14 @@ async function refresh() {
 
 $('#login').onsubmit = async e => {
     e.preventDefault();
-    key = $('#token').value;
+    const username = $('#username').value;
+    const password = $('#password').value;
+    key = username + ':' + password;
 
     try {
         await refresh();
-        $('#token').value = '';
+        $('#username').value = '';
+        $('#password').value = '';
         $('#login').hidden = true;
         $('#dashboard').hidden = false;
         message('');
