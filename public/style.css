@@ -1100,31 +1100,144 @@ footer{
     opacity:0.8;
 }
 
+.mn-consent {
+  width: 100%;
+  padding: 12px;
+  margin: 12px 0;
+  box-sizing: border-box;
+  background: rgba(198, 255, 0, .035);
+  border: 1px solid rgba(198, 255, 0, .40);
+  border-radius: 12px;
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.mn-consent-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.mn-consent-checkbox {
+  appearance: none;
+  -webkit-appearance: none;
+  display: grid;
+  place-content: center;
+  width: 24px;
+  height: 24px;
+  min-width: 24px;
+  flex-shrink: 0;
+  margin: 0;
+  background: #10150C;
+  border: 2px solid #C6FF00;
+  border-radius: 5px;
+  cursor: pointer;
+  box-sizing: border-box;
+  position: relative;
+}
+
+.mn-consent-checkbox::before {
+  content: "";
+  width: 11px;
+  height: 6px;
+  border-left: 3px solid #080A0D;
+  border-bottom: 3px solid #080A0D;
+  transform: rotate(-45deg) scale(0);
+  transition: transform 0.1s ease-in-out;
+}
+
+.mn-consent-checkbox:checked {
+  background: #C6FF00;
+}
+
+.mn-consent-checkbox:checked::before {
+  transform: rotate(-45deg) scale(1);
+}
+
+.mn-consent:has(.mn-consent-checkbox:checked) {
+  background: rgba(198, 255, 0, .08);
+  border-color: #C6FF00;
+}
+
+.mn-consent-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.mn-consent-content label {
+  display: block !important;
+  color: #FFFFFF !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  line-height: 1.4 !important;
+  margin-bottom: 5px !important;
+  cursor: pointer !important;
+}
+
+.mn-consent-content p {
+  margin: 0 !important;
+  color: #BEC5CE !important;
+  font-size: 12px !important;
+  line-height: 1.5 !important;
+}
+
+.mn-legal-link {
+  display: inline;
+  padding: 0;
+  margin: 0;
+  background: transparent;
+  border: 0;
+  color: #C6FF00;
+  font: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.mn-submit:disabled {
+  background: #353D28 !important;
+  color: #929D80 !important;
+  cursor: not-allowed !important;
+  box-shadow: none !important;
+  transform: none !important;
+}
+
+.mn-consent-checkbox:focus-visible,
+.mn-legal-link:focus-visible {
+  outline: 2px solid #FFFFFF;
+  outline-offset: 3px;
+}
+
+.mn-form-security {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 10px;
+  font-size: 11px;
+  color: #929DAA;
+}
+
+.mn-form-security svg {
+  width: 12px;
+  height: 12px;
+  min-width: 12px;
+  max-width: 12px;
+  flex-shrink: 0;
+}
+
+@media (max-width: 767px) {
+  .mn-consent-checkbox {
+    width: 26px;
+    height: 26px;
+    min-width: 26px;
+  }
+
+  .mn-consent-content label {
+    font-size: 14px !important;
+  }
+}
+
 :focus-visible{outline:2px solid var(--lime);outline-offset:3px}
-
-.consent {
-    display: flex !important;
-    align-items: flex-start;
-    gap: 8px;
-    flex-wrap: wrap;
-    width: 100%;
-    margin: 16px 0;
-}
-
-.consent .consent-label {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    cursor: pointer;
-    font-size: 14px;
-    color: var(--muted);
-}
-
-.consent .consent-label span {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-}
 
 .mn-legal-dialog {
     position: fixed;

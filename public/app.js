@@ -122,7 +122,11 @@ function applySiteTexts() {
         });
     }
 
-    const benefitTexts = document.querySelectorAll('.mn-benefits-text');
+    if (t.hero_form_button_text) {
+        const btnText = $('#submit-text');
+        if (btnText) btnText.textContent = t.hero_form_button_text;
+    }
+
     const benefitMap = [
         { text: t.benefit1, key: 'benefit1' },
         { text: t.benefit2, key: 'benefit2' },
@@ -235,7 +239,20 @@ async function load() {
 loadSiteTexts().then(() => load()).then(() => {
     initNextCourseWidget();
     initPrivacyModals();
+    initConsentLogic();
 });
+
+function initConsentLogic() {
+    const consent = $('#consent-checkbox');
+    const submitBtn = $('#submit-btn');
+    if (consent && submitBtn) {
+        consent.onchange = () => {
+            submitBtn.disabled = !consent.checked;
+        };
+        // Initial state
+        submitBtn.disabled = !consent.checked;
+    }
+}
 
 function initMedianextRibbon(root) {
   if (!root) return () => {};
@@ -502,6 +519,9 @@ $('#formulario').addEventListener('submit', async e => {
     const out = $('#form-result');
 
     b.disabled = true;
+    const originalText = $('#submit-text')?.textContent || '¡Reservar curso!';
+    const btnTextEl = $('#submit-text');
+    if (btnTextEl) btnTextEl.textContent = 'Procesando...';
     out.textContent = 'Enviando…';
 
     try {
@@ -516,10 +536,14 @@ $('#formulario').addEventListener('submit', async e => {
 
         out.textContent = 'Solicitud recibida. Gracias por tu interés.';
         f.reset();
+        if ($('#consent-checkbox')) $('#consent-checkbox').checked = false;
+        b.disabled = true; // Stay disabled after reset
     } catch (err) {
         out.textContent = err.message || 'No se pudo enviar. Intenta nuevamente.';
     } finally {
-        b.disabled = false;
+        if (btnTextEl) btnTextEl.textContent = originalText;
+        if (!$('#consent-checkbox')?.checked) b.disabled = true;
+        else b.disabled = false;
     }
 });
 
