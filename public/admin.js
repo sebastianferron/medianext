@@ -5,19 +5,29 @@ let data = { courses: [], leads: [] };
 
 const message = t => $('#message').textContent = t;
 
-async function api(path, body) {
-    const r = await fetch('/api/admin/' + path, {
+function api(path, body) {
+    return fetch('/api/admin/' + path, {
         method: body ? 'POST' : 'GET',
         headers: {
             Authorization: 'Bearer ' + key,
             ...(body ? { 'Content-Type': 'application/json' } : {})
         },
         ...(body ? { body: JSON.stringify(body) } : {})
+    }).then(async r => {
+        const d = await r.json();
+        if (!r.ok) throw Error(d.error || 'Error de comunicación');
+        return d;
     });
-    const d = await r.json();
-    if (!r.ok) throw Error(d.error);
-    return d;
 }
+
+$('#toggle-password').onclick = () => {
+    const pwd = $('#password');
+    if (pwd.type === 'password') {
+        pwd.type = 'text';
+    } else {
+        pwd.type = 'password';
+    }
+};
 
 function cell(row, t) {
     const td = document.createElement('td');
