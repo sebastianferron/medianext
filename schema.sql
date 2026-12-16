@@ -20,11 +20,27 @@ Día 4-5 ### Redacción para redes sociales y newsletters
 Día 6-7 ### Cobertura en vivo y entrevistas
 Día 8 ### Auditoría de información y herramientas de IA
 Día 9-10 ### Proyecto final: investigación verificada','Laura Silva, periodista de datos; Roberto García, editor digital'),
-('ai','Inteligencia artificial para comunicadores','Herramientas de inteligencia artificial aplicadas a comunicación y medios.','AI','soon','6 horas',149,NULL,0,'Día 1-2 ### IA en redacción y periodismo
+('ai','Inteligencia artificial para comunicadores','Herramientas de inteligencia artificial aplicadas a comunicación y medios.','AI','active','6 horas',149,NULL,0,'Día 1-2 ### IA en redacción y periodismo
 Día 3-4 ### Herramientas de IA para edición de video
 Día 5-6 ### Generación de contenido con IA y copyright
 Día 7-8 ### Automatización de procesos creativos
 Día 9-10 ### Ética y futuro del trabajo creativo','Dr. Elena Ríos, experta en IA y comunicación; Martín Torres, YouTuber IA'),
+('creator','Creación de contenidos','Narrativas digitales y producción para redes sociales con enfoque comercial.','CREATOR','active','40 horas',299,NULL,0,'Día 1 ### Branding personal y story telling
+Día 2-3 ### Estrategia de contenido para redes sociales
+Día 4-5 ### Producción de videos cortos y reels
+Día 6-7 ### Growth hacking y community management
+Día 8 ### Monetización de contenido y merch
+Día 9-10 ### Proyecto final: tu canal completo','Sofía Duarte, creadora de contenido; Kevin Molina, community manager'),
+('film','Producción audiovisual','Lenguaje audiovisual, realización y montaje de videos para cine y documentales.','FILM','active','45 horas',399,NULL,0,'Día 1-2 ### Lenguaje audiovisual y teoría de la imagen
+Día 3-4 ### Guión y storyboard
+Día 5-7 ### Producción: cámara, sonido y dirección
+Día 8-9 ### Edición y postproducción
+Día 10 ### Proyección y distribución','Lucas Fernández, director documental; María Gómez, editora cinematográfica'),
+('business','Monetización de medios','Modelos de negocio, publicidad y estrategias para monetizar contenido.','BUSINESS','active','20 horas',149,NULL,0,'Día 1-2 ### Análisis de modelos de negocio en medios
+Día 3-4 ### Publicidad y patrocinios digitales
+Día 5-6 ### Monetización de audiencias y suscripciones
+Día 7-8 ### Derechos de autor y licensing creativo
+Día 9 ### Ética en monetización y transparencia','Camila Rojas, gerente de marca; Diego Vargas, abogado de derechos digitales');
 ('creator','Creación de contenidos','Narrativas digitales y producción para redes sociales.','CREATOR','hidden','6 horas',149,NULL,0,'Día 1 ### Branding personal y story telling
 Día 2-3 ### Estrategia de contenido para redes sociales
 Día 4-5 ### Producción de videos cortos y reels
