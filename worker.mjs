@@ -40,7 +40,7 @@ export default {
         if(b.website)return json({ok:true});
         const name=clean(b.name,100);
         const country=clean(b.country,50);
-        const city=clean(b.city,80);
+        const city=clean(b.city,80)||clean(b.department,80);
         const phone=clean(b.phone,25);
         const email=clean(b.email,150);
         const course=clean(b.course,80);
