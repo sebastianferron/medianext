@@ -169,3 +169,36 @@ $('#csv').onclick = () => {
     a.click();
     URL.revokeObjectURL(url);
 };
+
+let settings = { whatsapp: '' };
+
+async function loadSettings() {
+    try {
+        const s = await api('settings');
+        settings = s.reduce((acc, cur) => ({ ...acc, [cur.key]: cur.value }), {});
+        $('#settings-form input[name="whatsapp"]').value = settings.whatsapp || '';
+    } catch (e) {
+        message(e.message);
+    }
+}
+
+$('#settings-toggle').onclick = async () => {
+    const sec = $('#settings-section');
+    if (sec.hidden) {
+        sec.hidden = false;
+        await loadSettings();
+    } else {
+        sec.hidden = true;
+    }
+};
+
+$('#settings-form').onsubmit = async e => {
+    e.preventDefault();
+    const b = Object.fromEntries(new FormData(e.currentTarget));
+    try {
+        await api('settings', b);
+        message('Configuración guardada');
+    } catch (e) {
+        message(e.message);
+    }
+};

@@ -86,16 +86,62 @@ header{
 
 .btn.wa svg{width:17px;height:17px}
 
-.lang{
+.menu-wrap{
+    position:relative;
+    display:inline-block;
+}
+
+.menu-btn{
     display:inline-flex;
     align-items:center;
-    gap:4px;
+    gap:6px;
     background:none;
     border:0;
     color:var(--white);
     font:600 13px var(--body);
     cursor:pointer;
     padding:6px;
+    border-radius:8px;
+}
+
+.menu-btn:hover{
+    background:rgba(255,255,255,0.08);
+}
+
+.menu-btn svg{
+    width:15px;
+    height:15px;
+}
+
+.menu-dropdown{
+    display:none;
+    position:absolute;
+    top:100%;
+    right:0;
+    min-width:180px;
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:12px;
+    box-shadow:0 8px 24px rgba(0,0,0,0.35);
+    z-index:200;
+    padding:8px 0;
+}
+
+.menu-wrap:hover .menu-dropdown{
+    display:block;
+}
+
+.menu-dropdown a{
+    display:block;
+    padding:10px 16px;
+    color:#d9dce2;
+    font:500 14px var(--body);
+    text-decoration:none;
+}
+
+.menu-dropdown a:hover{
+    background:rgba(255,255,255,0.05);
+    color:var(--white);
 }
 
 .lang svg{width:15px;height:15px}
@@ -130,46 +176,145 @@ header{
 .btn:hover{background:#d5ff75}
 .full{width:100%}
 
-.hero{
+/* ===========================
+   MN HERO V5 — Reconstrucción aislada
+   =========================== */
+
+/* WhatsApp Floating Button */
+.wa-float {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    border: none;
+    background: #25D366;
+    cursor: pointer;
+    box-shadow: 0 4px 16px rgba(37, 211, 102, 0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+    pointer-events: auto;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.wa-float svg {
+    width: 38px;
+    height: 38px;
+}
+
+.wa-float:hover {
+    transform: scale(1.1);
+    box-shadow: 0 6px 24px rgba(37, 211, 102, 0.4);
+}
+
+.wa-float:active {
+    transform: scale(0.95);
+}
+
+.wa-float svg {
+    width: 28px;
+    height: 28px;
+}
+
+@media (max-width: 700px) {
+    .wa-float {
+        bottom: 16px;
+        right: 16px;
+        width: 48px;
+        height: 48px;
+    }
+
+    .wa-float svg {
+        width: 32px;
+        height: 32px;
+    }
+}
+
+.mn-hero-v5{
     position:relative;
+    isolation:isolate;
     overflow:hidden;
-    padding:32px 0 80px;
+    padding:24px 0;
     background:#080a0d;
 }
 
-.hero::before{
+.mn-hero-v5::before{
     content:"";
     position:absolute;
     inset:0;
-    background:url('/assets/hero-bg.webp') center/cover no-repeat;
+    z-index:-2;
+    background:url('/assets/hero-bg-plate.webp') center/cover no-repeat;
     opacity:.85;
 }
 
-.hero::after{
+.mn-hero-v5::after{
     content:"";
     position:absolute;
     inset:0;
+    z-index:-1;
+    pointer-events:none;
     background:linear-gradient(100deg,#080a0de6 0%,#080a0db3 38%,#080a0d66 58%,#080a0dcc 100%);
 }
 
-.hero-grid{
-    display:grid;
-    grid-template-columns:minmax(0,1.05fr) minmax(280px,.9fr) minmax(320px,.95fr);
-    align-items:center;
+.mn-hero-v5__wrap{
+    width:min(calc(100% - 40px),1280px);
+    margin:auto;
     position:relative;
-    z-index:2;
-    gap:28px;
-    min-height:650px;
 }
 
-.intro{z-index:2}
+.mn-hero-v5__grid{
+    display:grid;
+    grid-template-columns: minmax(0,33fr) minmax(0,37fr) minmax(0,30fr);
+    align-items:start;
+    position:relative;
+    gap:28px;
+}
 
-.descriptor{
+/* Columna 1: Editorial */
+.mn-hero-v5__editorial{
+    grid-column: 1;
+    position:relative;
+    z-index:4;
+}
+
+/* Columna central vacía: reserva el espacio de la protagonista */
+.mn-hero-v5__grid::before{
+    content:"";
+    grid-column:2;
+    grid-row:1;
+}
+
+.mn-hero-v5__logo{
+    font-family:var(--display);
+    font-size:clamp(36px,4vw,58px);
+    font-weight:700;
+    letter-spacing:-.07em;
+    white-space:nowrap;
+    color:var(--white);
+}
+
+.mn-hero-v5__logo span{
+    color:var(--lime);
+}
+
+.mn-hero-v5__descriptor{
     font-size:15px;
     margin:0 0 30px;
+    color:#d9dce2;
 }
 
-.points{
+.mn-hero-v5__headline{
+    font-family:var(--display);
+    line-height:1.12;
+    letter-spacing:-.035em;
+    margin:0 0 16px;
+    font-size:clamp(36px,4.2vw,64px);
+}
+
+.mn-hero-v5__points{
     list-style:none;
     margin:26px 0 0;
     padding:0;
@@ -177,7 +322,7 @@ header{
     gap:16px;
 }
 
-.points li{
+.mn-hero-v5__points li{
     display:flex;
     align-items:flex-start;
     gap:12px;
@@ -186,7 +331,7 @@ header{
     max-width:34ch;
 }
 
-.points svg{
+.mn-hero-v5__points svg{
     width:22px;
     height:22px;
     flex:none;
@@ -194,16 +339,45 @@ header{
     color:var(--lime);
 }
 
-.portrait{
+/* =====================================
+   MEDIANEXT — HERO RIBBON
+   ===================================== */
+.mn-hero-v5 .mn-hero-v5__protagonist{
+    position:absolute;
+    left:50%;
+    transform:translateX(-50%);
+    bottom:-24px;
+    top:auto;
+    height:100%;
+    width:clamp(340px, 36vw, 680px);
+    display:flex;
+    align-items:flex-end;
+    justify-content:center;
+    margin:0;
+    padding:0;
+    background:none;
+    border:0;
+    z-index:20;
+    pointer-events:none;
+    user-select:none;
+}
+
+.mn-hero-portrait-image{
+    display:block;
     width:100%;
-    max-width:430px;
-    aspect-ratio:581/800;
-    justify-self:center;
-    align-self:end;
-    margin-bottom:60px;
-    background:url('/assets/hero-cutout.webp') center/contain no-repeat;
-    filter:drop-shadow(-24px 18px 44px rgba(0,0,0,.55));
-    position:relative;
+    height:100%;
+    max-width:none;
+    max-height:none;
+    object-fit:contain;
+    object-position:center bottom;
+    margin:0;
+    padding:0;
+    opacity:1;
+    visibility:visible;
+    border:0;
+    border-radius:0;
+    box-shadow:none;
+    filter:none;
 }
 
 .panel{
@@ -212,132 +386,564 @@ header{
     background:var(--surface);
     border-radius:16px;
 }
-
-.lead{
-    z-index:3;
-    background:#101318f5;
-}
-
-.lead h2{font-size:24px;display:flex;align-items:center;gap:10px;margin:0 0 6px}
-
-.lead h2 svg{width:26px;height:26px;color:var(--lime);flex:none}
-.lead p{font-size:14px;margin:0 0 16px}
-.lead label,.admin label{font-size:13px;display:block;margin-bottom:9px}
-
-.split{
-    display:grid;
-    grid-template-columns:1fr 1fr;
-    gap:8px;
-}
-
+.split{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 input,select,textarea{
-    background:#101318;
-    border:1px solid #4a505a;
-    border-radius:12px;
-    color:var(--white);
-    width:100%;
-    padding:10px 12px;
-    min-height:44px;
-    font:inherit;
-    margin-top:4px;
+    background:#101318;border:1px solid #4a505a;border-radius:12px;color:var(--white);
+    width:100%;padding:10px 12px;min-height:44px;font:inherit;margin-top:4px;
 }
-
 input[type=checkbox]{width:auto;min-height:auto;margin:0}
-
-.ifield{
-    position:relative;
-    display:block;
-    margin-top:4px;
-}
-
-.ifield svg{
-    position:absolute;
-    left:12px;
-    top:50%;
-    transform:translateY(-50%);
-    width:17px;
-    height:17px;
-    color:var(--muted);
-    pointer-events:none;
-}
-
-.ifield input,
-.ifield select{
-    margin-top:0;
-    padding-left:38px;
-}
-
+.ifield{position:relative;display:block;margin-top:4px}
+.ifield svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);width:17px;height:17px;color:var(--muted);pointer-events:none}
+.ifield input,.ifield select{margin-top:0;padding-left:38px}
 .ifield select{appearance:none;-webkit-appearance:none}
-
-.cta{
-    gap:8px;
-    margin-top:6px;
-}
-
+.cta{gap:8px;margin-top:6px}
 .cta svg{width:16px;height:16px}
-
-.note{
-    font-size:12px!important;
-    color:var(--muted);
-    margin-top:12px;
-}
-
-.note span{
-    display:flex;
-    align-items:flex-start;
-    gap:6px;
-}
-
-.note svg{
-    width:14px;
-    height:14px;
-    flex:none;
-    margin-top:2px;
-    color:var(--muted);
-}
-
-.check{
-    display:flex!important;
-    align-items:flex-start;
-    gap:8px;
-    flex-wrap:wrap;
-}
-
+.note{font-size:12px!important;color:var(--muted);margin-top:12px}
+.note span{display:flex;align-items:flex-start;gap:6px}
+.note svg{width:14px;height:14px;flex:none;margin-top:2px;color:var(--muted)}
+.check{display:flex!important;align-items:flex-start;gap:8px;flex-wrap:wrap}
 .check a{text-decoration:underline}
 .trap{display:none!important}
 .result{margin:10px 0 0!important;color:var(--lime)!important}
 
-.ribbon{
-    position:absolute;
-    bottom:12px;
-    left:-2%;
-    width:104%;
-    background:var(--lime);
-    color:#101318;
-    transform:rotate(-3deg);
-    overflow:hidden;
-    padding:9px 0;
-    font:700 23px var(--display);
-    z-index:4;
+.mn-hero-v5__form h2{
+    font-size:24px;
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin:0 0 6px;
 }
 
-.ribbon div{
-    width:max-content;
-    animation:marquee 27s linear infinite;
+.mn-hero-v5__form h2 svg{
+    width:26px;
+    height:26px;
+    color:var(--lime);
+    flex:none;
 }
 
-@keyframes marquee{to{transform:translateX(-50%)}}
-
-.benefits{
-    display:grid;
-    grid-template-columns:repeat(4,1fr);
-    gap:12px;
-    padding:25px 0;
-    border-bottom:1px solid var(--border);
+.mn-hero-v5__form p{
+    font-size:14px;
+    margin:0 0 16px;
 }
 
-.benefits div{color:var(--lime);font-size:24px}
-.benefits b{color:var(--white);font-size:14px}
+.mn-hero-v5__form label{
+    font-size:13px;
+    display:block;
+    margin-bottom:9px;
+}
+
+.mn-hero-v5 .mn-ribbon {
+  --ribbon-color: #C6FF00;
+  --ribbon-text: #080A0D;
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 24px;
+  width: 100%;
+  max-width: none;
+  height: 220px;
+  transform: none;
+  z-index: 30;
+  pointer-events: none;
+  user-select: none;
+  overflow: hidden;
+}
+
+/* FORMULARIO: en flujo (columna 3 del grid), por encima del ribbon */
+.mn-hero-v5__form {
+  position: relative;
+  grid-column: 3;
+  align-self: start;
+  z-index: 40;
+  margin: 0;
+  padding: 22px 16px 18px;
+  border-radius: 20px;
+}
+
+.mn-ribbon__svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+/* FRANJA VERDE */
+.mn-ribbon__trail {
+  fill: none;
+  stroke: var(--ribbon-color);
+  stroke-width: 48px;
+  stroke-linecap: butt;
+  stroke-linejoin: round;
+}
+
+/* TEXTO */
+.mn-ribbon__text {
+  fill: var(--ribbon-text);
+  font-family: "Arial Black", Arial, sans-serif;
+  font-size: 29px;
+  font-weight: 900;
+  dominant-baseline: central;
+  text-transform: uppercase;
+}
+
+@media (max-width: 1024px) {
+  .mn-hero-v5 .mn-ribbon {
+    height: 115px;
+  }
+}
+
+@media (max-width: 600px) {
+  .mn-hero-v5 .mn-ribbon {
+    height: 76px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mn-ribbon,
+  .mn-ribbon * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+
+@media(prefers-reduced-motion:reduce){
+    .mn-hero-v5__ribbon-track{
+        animation:none!important;
+    }
+}
+
+/* Protagonista — responsive */
+@media (min-width: 1600px) {
+  .mn-hero-v5 .mn-hero-portrait {
+    width: 680px;
+    height: 98%;
+    bottom: -16px;
+  }
+}
+
+@media (min-width: 1025px) and (max-width: 1366px) {
+  .mn-hero-v5 .mn-hero-portrait {
+    width: 36vw;
+    height: 100%;
+    bottom: -8px;
+  }
+  .mn-hero-v5 .mn-hero-portrait-image {
+    transform: scale(1.03);
+  }
+}
+
+@media (min-width: 701px) and (max-width: 1024px) {
+  .mn-hero-v5 .mn-hero-portrait {
+    width: 38vw;
+    height: 85%;
+    left: 48%;
+    bottom: 0;
+  }
+  .mn-hero-v5 .mn-hero-portrait-image {
+    transform: none;
+  }
+}
+
+@media (max-width: 700px) {
+  /* Layout mobile: orden vertical — editorial, foto, formulario */
+  .mn-hero-v5 {
+    padding-bottom: 84px;
+  }
+
+  /* Cintillo: por encima del formulario, cruzando la parte baja de la chica */
+  .mn-hero-v5 .mn-ribbon {
+    height: 120px;
+    bottom: 750px;
+  }
+  .mn-hero-v5__grid {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    min-height: 0;
+    padding-bottom: 0;
+  }
+
+  .mn-hero-v5__grid::before {
+    display: none;
+  }
+
+  /* BLOQUE EDITORIAL */
+  .mn-hero-v5__editorial {
+    position: relative;
+    z-index: 4;
+    order: 1;
+    padding: 20px 4px 0;
+    width: 100%;
+  }
+
+  /* FOTO PROTAGONISTA: apoyada sobre el formulario */
+  .mn-hero-v5 .mn-hero-v5__protagonist {
+    position: relative;
+    left: auto;
+    right: auto;
+    top: auto;
+    bottom: auto;
+    transform: none;
+    order: 2;
+
+    width: 100%;
+    height: 360px;
+
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+
+    margin: 0 auto -50px; /* subida un poco: menos solapamiento sobre el form */
+    padding: 0;
+
+    z-index: 3; /* detras del formulario (z-index 5) */
+    pointer-events: none;
+    overflow: visible;
+  }
+
+  .mn-hero-portrait-image {
+    width: auto;
+    max-width: 92%;
+    height: 100%;
+    transform: scale(1.08);
+  }
+
+  /* FORMULARIO: base visual debajo de la protagonista */
+  .mn-hero-v5__form {
+    position: relative;
+    top: auto;
+    right: auto;
+    order: 3;
+    width: calc(100% - 12px);
+    max-width: none;
+    margin: 0 auto;
+    padding: 22px 16px 18px;
+    z-index: 40;
+    border-radius: 20px;
+  }
+
+  .mn-hero-v5__form::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    z-index: -1;
+    background: rgba(10, 14, 20, 0.92);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+  }
+}
+
+@media(max-width:900px){
+    .mn-hero-v5__grid{
+        grid-template-columns: 1fr 1fr;
+    }
+    .mn-hero-v5__editorial{
+        grid-column: 1 / -1;
+    }
+    .mn-hero-v5__grid::before{
+        display:none;
+    }
+    .mn-hero-v5__form{
+        grid-column: 2;
+    }
+}
+
+@media(max-width:560px){
+    .mn-hero-v5__grid{
+        grid-template-columns: 1fr;
+        gap:15px;
+    }
+    .mn-hero-v5__editorial{
+        grid-column: auto;
+    }
+    .mn-hero-v5__form{
+        grid-column: auto;
+    }
+    .mn-hero-v5__headline{
+        font-size:40px;
+    }
+    .mn-hero-v5__logo{
+        font-size:38px;
+    }
+}
+
+@media(prefers-reduced-motion:reduce){
+    .mn-hero-v5__ribbon text{
+        animation:none!important;
+    }
+}
+
+/* =========================================
+   MEDIANEXT — FRANJA DE BENEFICIOS
+   Componente independiente y responsive
+========================================= */
+
+.mn-benefits-bar {
+  --mn-benefits-bg: #0B1014;
+  --mn-benefits-lime: #C1FF28;
+  --mn-benefits-white: #FFFFFF;
+  --mn-benefits-border: #343B40;
+
+  display: block;
+  position: relative;
+
+  width: 100%;
+  max-width: none;
+
+  margin: 0;
+  padding: 0;
+
+  background: var(--mn-benefits-bg);
+  z-index: 10;
+
+  border-top: 1px solid var(--mn-benefits-border);
+  border-bottom: 1px solid var(--mn-benefits-border);
+
+  border-radius: 0;
+  box-shadow: none;
+
+  isolation: isolate;
+
+  font-family: "Inter", Arial, sans-serif;
+}
+
+.mn-benefits-bar *,
+.mn-benefits-bar *::before,
+.mn-benefits-bar *::after {
+  box-sizing: border-box;
+}
+
+/* CONTENEDOR PRINCIPAL */
+
+.mn-benefits-bar .mn-benefits-inner {
+  display: grid;
+
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+
+  align-items: center;
+
+  width: 100%;
+  max-width: 1600px;
+
+  min-height: 100px;
+
+  margin: 0 auto;
+  padding: 18px clamp(20px, 4vw, 60px);
+
+  gap: 0;
+}
+
+/* CADA BENEFICIO */
+
+.mn-benefits-bar .mn-benefits-item {
+  position: relative;
+
+  display: flex;
+  flex-direction: row;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: clamp(14px, 1.8vw, 26px);
+
+  min-width: 0;
+
+  padding: 4px clamp(14px, 1.5vw, 25px);
+
+  background: transparent;
+
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+/* SEPARADORES VERTICALES */
+
+.mn-benefits-bar .mn-benefits-item:not(:last-child)::after {
+  content: "";
+
+  position: absolute;
+
+  top: 50%;
+  right: 0;
+
+  width: 1px;
+  height: 40px;
+
+  transform: translateY(-50%);
+
+  background: var(--mn-benefits-border);
+}
+
+/* ICONOS SVG */
+
+.mn-benefits-bar .mn-benefits-icon {
+  display: block;
+
+  width: 42px;
+  height: 42px;
+
+  min-width: 42px;
+  max-width: 42px;
+
+  flex: 0 0 42px;
+
+  margin: 0;
+  padding: 0;
+
+  fill: none;
+  stroke: var(--mn-benefits-lime);
+
+  stroke-width: 2.3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+
+  filter: none;
+  opacity: 1;
+
+  overflow: visible;
+}
+
+/* TEXTOS */
+
+.mn-benefits-bar .mn-benefits-text {
+  display: block;
+
+  margin: 0;
+  padding: 0;
+
+  color: var(--mn-benefits-white);
+
+  font-family: "Inter", Arial, sans-serif;
+
+  font-size: clamp(13px, 1.05vw, 16px);
+  font-weight: 500;
+
+  line-height: 1.4;
+  letter-spacing: -0.025em;
+
+  text-align: left;
+  text-transform: none;
+
+  background: transparent;
+
+  text-shadow: none;
+}
+
+/* DESKTOP GRANDE */
+
+@media (min-width: 1600px) {
+
+  .mn-benefits-bar .mn-benefits-inner {
+    min-height: 108px;
+  }
+
+  .mn-benefits-bar .mn-benefits-icon {
+    width: 46px;
+    height: 46px;
+
+    min-width: 46px;
+    max-width: 46px;
+
+    flex-basis: 46px;
+  }
+
+}
+
+/* LAPTOP */
+
+@media (min-width: 901px) and (max-width: 1200px) {
+
+  .mn-benefits-bar .mn-benefits-inner {
+    padding-inline: 16px;
+  }
+
+  .mn-benefits-bar .mn-benefits-item {
+    padding-inline: 12px;
+    gap: 13px;
+  }
+
+  .mn-benefits-bar .mn-benefits-icon {
+    width: 36px;
+    height: 36px;
+
+    min-width: 36px;
+    max-width: 36px;
+
+    flex-basis: 36px;
+  }
+
+}
+
+/* TABLET */
+
+@media (max-width: 900px) {
+
+  .mn-benefits-bar .mn-benefits-inner {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    padding: 20px 24px;
+
+    gap: 24px 0;
+  }
+
+  .mn-benefits-bar .mn-benefits-item {
+    justify-content: flex-start;
+
+    padding: 8px 20px;
+
+    gap: 18px;
+  }
+
+  .mn-benefits-bar .mn-benefits-item:nth-child(2)::after {
+    display: none;
+  }
+
+  .mn-benefits-bar .mn-benefits-text {
+    font-size: 14px;
+  }
+
+}
+
+/* MOBILE */
+
+@media (max-width: 560px) {
+
+  .mn-benefits-bar .mn-benefits-inner {
+    padding: 18px 10px;
+
+    gap: 20px 0;
+  }
+
+  .mn-benefits-bar .mn-benefits-item {
+    padding: 4px 8px;
+
+    gap: 10px;
+  }
+
+  .mn-benefits-bar .mn-benefits-icon {
+    width: 30px;
+    height: 30px;
+
+    min-width: 30px;
+    max-width: 30px;
+
+    flex-basis: 30px;
+  }
+
+  .mn-benefits-bar .mn-benefits-text {
+    font-size: 12px;
+    line-height: 1.4;
+  }
+
+  .mn-benefits-bar .mn-benefits-item::after {
+    height: 34px;
+  }
+
+}
 
 .section{padding:64px 0}
 .eyebrow{font-size:12px;font-weight:700;letter-spacing:.1em}
@@ -497,7 +1103,6 @@ footer{
     .lead{grid-column:1/-1}
     .portrait{min-height:360px}
     .cards{grid-template-columns:repeat(2,1fr)}
-    .benefits{grid-template-columns:repeat(2,1fr)}
 }
 
 @media(max-width:560px){
@@ -515,7 +1120,6 @@ footer{
     .four{grid-template-columns:1fr 1fr}
     .launch-grid{flex-direction:column;align-items:flex-start}
     .ribbon{font-size:18px}
-    .benefits b{font-size:12px}
 }
 
 @media(prefers-reduced-motion:reduce){

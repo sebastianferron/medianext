@@ -112,6 +112,170 @@ async function load() {
 
 load();
 
+function initMedianextRibbon(root) {
+  if (!root) return () => {};
+
+  const ribbon = root.querySelector(".mn-ribbon");
+  const svg = ribbon?.querySelector("svg");
+  const path = ribbon?.querySelector("#mnRibbonPath");
+  const text = ribbon?.querySelector("#mnRibbonText");
+
+  if (!ribbon || !svg || !path || !text) {
+    return () => {};
+  }
+
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+  let width = 0;
+  let height = 0;
+  let pathLength = 0;
+  let sectionTop = 0;
+  let scrollDistance = 1;
+
+  let progress = 0;
+  let desired = 0;
+
+  let frame = 0;
+  let lastTime = 0;
+  let visible = true;
+
+  const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
+
+  function draw() {
+    if (!pathLength) return;
+    const offset = pathLength * 0.18 * progress;
+    text.setAttribute("startOffset", String(offset));
+  }
+
+  function measure() {
+    width = ribbon.clientWidth;
+    height = ribbon.clientHeight;
+
+    const bounds = root.getBoundingClientRect();
+    sectionTop = bounds.top + window.scrollY;
+    scrollDistance = Math.max(root.offsetHeight, 1);
+
+    pathLength = path.getTotalLength();
+
+    updateDesired();
+    draw();
+  }
+
+  function updateDesired() {
+    desired = clamp((window.scrollY - sectionTop) / scrollDistance, 0, 1);
+  }
+
+  function animate(now) {
+    frame = 0;
+    if (!visible || document.hidden) {
+      lastTime = 0;
+      return;
+    }
+
+    const dt = lastTime ? Math.min((now - lastTime) / 1000, 0.1) : 1 / 60;
+    lastTime = now;
+
+    if (reducedMotion.matches) {
+      progress = desired;
+    } else {
+      progress += (desired - progress) * (1 - Math.exp(-dt / 0.14));
+    }
+
+    if (Math.abs(progress - desired) <= 0.0001) {
+      progress = desired;
+      draw();
+      lastTime = 0;
+      return;
+    }
+
+    draw();
+    frame = requestAnimationFrame(animate);
+  }
+
+  function start() {
+    if (!visible || document.hidden || frame) return;
+    frame = requestAnimationFrame(animate);
+  }
+
+  function stop() {
+    if (frame) cancelAnimationFrame(frame);
+    frame = 0;
+    lastTime = 0;
+  }
+
+  function onScroll() {
+    updateDesired();
+    start();
+  }
+
+  function onVisibilityChange() {
+    if (document.hidden) {
+      stop();
+    } else {
+      updateDesired();
+      start();
+    }
+  }
+
+  const resizeObserver = new ResizeObserver(() => {
+    measure();
+    start();
+  });
+
+  resizeObserver.observe(ribbon);
+  resizeObserver.observe(root);
+
+  const intersectionObserver = new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    if (visible) {
+      updateDesired();
+      start();
+    } else {
+      stop();
+    }
+  });
+
+  intersectionObserver.observe(root);
+
+  window.addEventListener("scroll", onScroll, { passive: true });
+  document.addEventListener("visibilitychange", onVisibilityChange);
+  reducedMotion.addEventListener("change", onScroll);
+
+  measure();
+  progress = desired;
+  draw();
+
+  return function destroy() {
+    stop();
+    resizeObserver.disconnect();
+    intersectionObserver.disconnect();
+    window.removeEventListener("scroll", onScroll);
+    document.removeEventListener("visibilitychange", onVisibilityChange);
+    reducedMotion.removeEventListener("change", onScroll);
+  };
+}
+
+initMedianextRibbon(document.querySelector('.mn-hero-v5'));
+
+async function initWhatsAppFloat() {
+    const btn = $('#whatsapp-float');
+    if (!btn) return;
+
+    try {
+        const r = await fetch('/api/settings');
+        if (r.ok) {
+            const s = await r.json();
+            if (s.whatsapp) {
+                btn.href = 'https://wa.me/' + s.whatsapp.replace(/\D/g, '');
+            }
+        }
+    } catch (e) {
+        btn.href = 'https://wa.me/';
+    }
+}
+
+initWhatsAppFloat();
+
 $('#formulario').addEventListener('submit', async e => {
     e.preventDefault();
     const f = e.currentTarget;
