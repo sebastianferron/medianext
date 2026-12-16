@@ -406,33 +406,91 @@ async function initPrivacyModals() {
     const privacyModal = $('#privacy-modal');
     const termsContent = $('#terms-content');
     const privacyContent = $('#privacy-content');
-    const termsClose = termsModal?.querySelector('.privacy-close');
-    const privacyClose = privacyModal?.querySelector('.privacy-close');
+    const termsTitle = $('#terms-title');
+    const privacyTitle = $('#privacy-title');
 
     if (!termsModal || !privacyModal || !termsContent || !privacyContent) return;
 
-    const openModal = (modal, content, titleKey) => {
-        const titleEl = modal.querySelector('h3');
+    let activeModal = null;
+    let previousOverflow = '';
+
+    const openModal = (modal, content, titleEl, titleKey, contentKey) => {
+        if (activeModal?.open) return;
         if (titleEl && siteTexts[titleKey]) titleEl.textContent = siteTexts[titleKey];
-        content.innerHTML = siteTexts[titleKey.replace('_title', '')] || '';
+        content.innerHTML = siteTexts[contentKey] || '';
+        activeModal = modal;
+        previousOverflow = document.body.style.overflow || '';
         modal.showModal();
+        document.body.style.overflow = 'hidden';
     };
 
-    const closeModal = (modal) => modal.close();
+    const closeModal = (modal) => {
+        if (!modal) return;
+        activeModal = null;
+        modal.close();
+      if (previousOverflow) document.body.style.overflow = previousOverflow;
+        else document.body.style.overflow = '';
+    };
 
-    termsClose?.addEventListener('click', () => closeModal(termsModal));
-    privacyClose?.addEventListener('click', () => closeModal(privacyModal));
+    const modalClickHandler = (modal) => (e) => {
+        const closeBtn = e.target.closest('.mn-legal-close');
+        const confirmBtn = e.target.closest('[data-close-dialog]');
+        const backdropClick = e.target === modal;
+
+        if (closeBtn || confirmBtn || backdropClick) {
+            e.preventDefault();
+            closeModal(modal);
+        }
+    };
+
+    termsModal.addEventListener('click', modalClickHandler(termsModal));
+    privacyModal.addEventListener('click', modalClickHandler(privacyModal));
+
+    termsModal.addEventListener('cancel', (e) => {
+        e.preventDefault();
+        closeModal(termsModal);
+    });
+
+    privacyModal.addEventListener('cancel', (e) => {
+        e.preventDefault();
+        closeModal(privacyModal);
+    });
+
+    termsModal.addEventListener('close', () => {
+        if (activeModal === termsModal) {
+            if (previousOverflow) document.body.style.overflow = previousOverflow;
+            else document.body.style.overflow = '';
+            activeModal = null;
+        }
+    });
+
+    privacyModal.addEventListener('close', () => {
+        if (activeModal === privacyModal) {
+            if (previousOverflow) document.body.style.overflow = previousOverflow;
+            else document.body.style.overflow = '';
+            activeModal = null;
+        }
+    });
 
     document.addEventListener('click', e => {
-        const target = e.target.closest('[data-action="open-terms"]');
-        if (target) {
-            e.preventDefault();
-            openModal(termsModal, termsContent, 'terms_title');
+        const termsLink = e.target.closest('[data-action="open-terms"]');
+        const privacyLink = e.target.closest('[data-action="open-privacy"]');
+
+        if (!termsLink && !privacyLink) return;
+
+        e.preventDefault();
+        if (termsLink) {
+            openModal(termsModal, termsContent, termsTitle, 'terms_title', 'terms');
         }
-        const pTarget = e.target.closest('[data-action="open-privacy"]');
-        if (pTarget) {
+        if (privacyLink) {
+            openModal(privacyModal, privacyContent, privacyTitle, 'privacy_title', 'privacy');
+        }
+    });
+
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && activeModal) {
             e.preventDefault();
-            openModal(privacyModal, privacyContent, 'privacy_title');
+            closeModal(activeModal);
         }
     });
 }

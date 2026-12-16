@@ -150,23 +150,31 @@
                         <label class="check consent">
                             <input type="checkbox" name="consent" required>
                             <span>
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                                <svg viewBox="0 0 24 24" class="privacy-lock-svg" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
                                 Tus datos se usarán para atender esta solicitud y aceptas los <a data-action="open-terms" href="#" class="privacy-link">términos y condiciones</a> y la <a data-action="open-privacy" href="#" class="privacy-link">política de privacidad</a>.
                             </span>
                         </label>
 
-                        <!-- Modal: Términos y condiciones -->
-                        <dialog id="terms-modal" class="privacy-modal">
-                            <button class="privacy-close" aria-label="Cerrar">✕</button>
-                            <h3 id="terms-title">Términos y condiciones</h3>
-                            <div class="privacy-content" id="terms-content"></div>
+                        <dialog id="terms-modal" class="mn-legal-dialog" aria-labelledby="terms-title">
+                            <header class="mn-legal-header">
+                                <h2 id="terms-title">Términos y condiciones</h2>
+                                <button type="button" class="mn-legal-close" aria-label="Cerrar">✕</button>
+                            </header>
+                            <div class="mn-legal-content" id="terms-content"></div>
+                            <footer class="mn-legal-footer">
+                                <button type="button" class="mn-legal-confirm" data-close-dialog>Entendido</button>
+                            </footer>
                         </dialog>
 
-                        <!-- Modal: Política de privacidad -->
-                        <dialog id="privacy-modal" class="privacy-modal">
-                            <button class="privacy-close" aria-label="Cerrar">✕</button>
-                            <h3 id="privacy-title">Política de privacidad</h3>
-                            <div class="privacy-content" id="privacy-content"></div>
+                        <dialog id="privacy-modal" class="mn-legal-dialog" aria-labelledby="privacy-title">
+                            <header class="mn-legal-header">
+                                <h2 id="privacy-title">Política de privacidad</h2>
+                                <button type="button" class="mn-legal-close" aria-label="Cerrar">✕</button>
+                            </header>
+                            <div class="mn-legal-content" id="privacy-content"></div>
+                            <footer class="mn-legal-footer">
+                                <button type="button" class="mn-legal-confirm" data-close-dialog>Entendido</button>
+                            </footer>
                         </dialog>
                         <label class="trap" aria-hidden="true">No completar<input name="website" tabindex="-1" autocomplete="off"></label>
                         <p id="form-result" role="status" class="result"></p>
