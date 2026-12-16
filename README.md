@@ -16,7 +16,7 @@ Landing responsive, catálogo dinámico, formulario de interesados, contador rea
 
 ## Antes de publicar
 - Completar aviso de privacidad, definir responsable, retención y contacto. El formulario inicial es para mayores de edad (decisión conservadora provisional). Revisar campos y consentimiento según público.
-- Los talleres de ejemplo se cargan como próximos/ocultos; precios, duración y fechas no son oficiales. Activar únicamente los confirmados.
+- Los cursos de ejemplo se cargan como próximos/ocultos; precios, duración y fechas no son oficiales. Activar únicamente los confirmados.
 - Las fotos son recortes de la maqueta generada previamente, de resolución limitada; reemplazar por originales de alta resolución antes del lanzamiento. No se muestran alianzas comerciales no confirmadas.
 - Verificar el dominio y marca, comprobar flujos reales y configurar copias de seguridad. Añadir Cloudflare Turnstile antes de campañas masivas; el límite básico por IP y el honeypot no son suficientes ante ataques distribuidos. El token administrativo se mantiene en memoria, no en almacenamiento local; para producción se recomienda Cloudflare Access y MFA. No se incluye gestión de usuarios ni recuperación de clave.
 - Los datos son contactos interesados, no matrículas pagadas. No hay pasarela, campus, clases, envío de correos ni certificados en esta versión. No se han publicado ni conectado servicios.

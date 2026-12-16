@@ -41,7 +41,7 @@ async function load() {
         $('#catalog').replaceChildren();
 
         if (!courses.length) {
-            $('#catalog').append(el('p', 'Pronto anunciaremos nuestros primeros talleres.'));
+            $('#catalog').append(el('p', 'Pronto anunciaremos nuestros primeros cursos.'));
             return;
         }
 
@@ -79,7 +79,7 @@ async function load() {
             const content = el('div');
 
             content.append(
-                el('p', 'TALLER DESTACADO', 'eyebrow'),
+                el('p', 'CURSO DESTACADO', 'eyebrow'),
                 el('h2', featured.title),
                 el('p', featured.description),
                 el('p', featured.duration + ' · Online')

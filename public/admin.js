@@ -148,7 +148,7 @@ $('#editor').onsubmit = async e => {
         await api('course', b);
         $('#editor').hidden = true;
         await refresh();
-        message('Taller guardado');
+        message('Curso guardado');
     } catch (e) {
         message(e.message);
     }
