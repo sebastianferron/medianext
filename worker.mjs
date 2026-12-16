@@ -29,7 +29,7 @@ export default {
       }
 
       if(p==='/api/courses'&&m==='GET'){
-        const {results}=await env.DB.prepare("SELECT id,title,description,category,status,duration,price,start_at,featured FROM courses WHERE status IN ('active','soon') ORDER BY featured DESC, title").all();
+        const {results}=await env.DB.prepare("SELECT id,title,description,category,status,duration,price,start_at,featured,program_by_day,special_guests FROM courses WHERE status IN ('active','soon') ORDER BY featured DESC, title").all();
         return json(results);
       }
 
@@ -77,8 +77,10 @@ export default {
           const duration=clean(b.duration,80);
           const price=Number(b.price);
           const start=clean(b.start_at,40);
+          const program=clean(b.program_by_day,5000);
+          const guests=clean(b.special_guests,500);
           if(!title||!description||!categories.includes(category)||!states.includes(status)||!Number.isFinite(price)||price<0||price>100000||(start&&!Number.isFinite(Date.parse(start))))return json({error:'Datos del curso no válidos'},400);
-          const stmt=env.DB.prepare('INSERT INTO courses(id,title,description,category,status,duration,price,start_at,featured) VALUES(?,?,?,?,?,?,?,?,?) ON CONFLICT(id) DO UPDATE SET title=excluded.title,description=excluded.description,category=excluded.category,status=excluded.status,duration=excluded.duration,price=excluded.price,start_at=excluded.start_at,featured=excluded.featured').bind(id,title,description,category,status,duration,price,start?new Date(start).toISOString():null,b.featured?1:0);
+          const stmt=env.DB.prepare('INSERT INTO courses(id,title,description,category,status,duration,price,start_at,featured,program_by_day,special_guests) VALUES(?,?,?,?,?,?,?,?,?,?,?) ON CONFLICT(id) DO UPDATE SET title=excluded.title,description=excluded.description,category=excluded.category,status=excluded.status,duration=excluded.duration,price=excluded.price,start_at=excluded.start_at,featured=excluded.featured,program_by_day=excluded.program_by_day,special_guests=excluded.special_guests').bind(id,title,description,category,status,duration,price,start?new Date(start).toISOString():null,b.featured?1:0,program,guests);
           if(b.featured)await env.DB.batch([env.DB.prepare('UPDATE courses SET featured=0'),stmt]);
           else await stmt.run();
           return json({ok:true});

@@ -32,6 +32,64 @@ function selectCourse(c) {
     $('#formulario input').focus({ preventScroll: true });
 }
 
+function formatProgramByDay(program) {
+    if (!program) return '';
+    const days = program.split('###');
+    return days.map((day, i) => {
+        const isHeader = i === 0 ? false : true;
+        if (day.trim().startsWith('Día')) {
+            return '<h3>' + day.trim() + '</h3>';
+        }
+        return '<div class="program-day">' + day.trim().replace(/\|/g, ', ') + '</div>';
+    }).join('');
+}
+
+function renderCourseDetail(c) {
+    const detail = $('#course-detail');
+    detail.hidden = false;
+
+    $('#detail-title').textContent = c.title;
+    const catEl = $('#detail-category');
+    catEl.textContent = c.category;
+    catEl.style.color = categories[c.category]?.[0] || '#c4ff36';
+
+    $('#detail-description').textContent = c.description;
+
+    const progDiv = $('#detail-program');
+    progDiv.innerHTML = '';
+    if (c.program_by_day && c.program_by_day.trim()) {
+        const h4 = document.createElement('h4');
+        h4.textContent = 'Programa por día';
+        progDiv.appendChild(h4);
+        progDiv.innerHTML += formatProgramByDay(c.program_by_day);
+    }
+
+    const guestsDiv = $('#detail-guests');
+    guestsDiv.innerHTML = '';
+    if (c.special_guests && c.special_guests.trim()) {
+        const guests = c.special_guests.split(',').map(g => g.trim()).filter(g => g);
+        if (guests.length) {
+            const h4 = document.createElement('h4');
+            h4.textContent = 'Invitados especiales';
+            guestsDiv.appendChild(h4);
+            const ul = document.createElement('ul');
+            ul.className = 'guests-list';
+            for (const guest of guests) {
+                const li = document.createElement('li');
+                li.textContent = guest;
+                ul.appendChild(li);
+            }
+            guestsDiv.appendChild(ul);
+        }
+    }
+
+    detail.scrollIntoView({ behavior: 'smooth' });
+}
+
+$('#close-detail').onclick = () => {
+    $('#course-detail').hidden = true;
+};
+
 let siteTexts = {};
 
 function applySiteTexts() {
@@ -141,7 +199,12 @@ async function load() {
                 body.append(el('strong', 'Bs ' + c.price));
             }
 
-            const b = el('button', c.status === 'active' ? 'Solicitar información ↗' : 'Avísame cuando abra', 'btn');
+            const infoBtn = el('button', 'Más info', 'btn secondary small');
+            infoBtn.className = 'btn secondary small';
+            infoBtn.onclick = () => renderCourseDetail(c);
+            body.append(infoBtn);
+
+            const b = el('button', c.status === 'active' ? 'Solicitar información ↗' : 'Avísame cuando abrir', 'btn');
             b.onclick = () => selectCourse(c);
             body.append(b);
 

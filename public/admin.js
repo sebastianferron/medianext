@@ -40,7 +40,7 @@ function edit(c = {}) {
     const f = $('#editor');
     f.reset();
 
-    for (const n of ['id', 'title', 'description', 'category', 'status', 'duration', 'price']) {
+    for (const n of ['id', 'title', 'description', 'category', 'status', 'duration', 'price', 'program_by_day', 'special_guests']) {
         if (c[n] != null) f.elements[n].value = c[n];
     }
 
